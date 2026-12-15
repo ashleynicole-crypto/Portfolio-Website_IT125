@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>LOGIN PAGE</title>
+</head>
+<body>
+
+    <label>Username:</label>
+    <input type="text" id="username">
+    <br><br>
+
+    <label>Password:</label>
+    <input type="password" id="password">
+    <br><br>
+
+    <button id="Login_button" onclick="login()">Login</button>
+
+    <p id="message"></p>
+    <p id="attempts">Attempts left: 3</p>
+
+    <script>
+        let valid_username = "Ashley";
+        let valid_password = "ASH123";
+        let attempts = 0;
+
+        function login() {
+            let username = document.getElementById("username").value;
+            let password = document.getElementById("password").value;
+
+            if (username === valid_username && password === valid_password) {
+                document.getElementById("message").innerHTML = "Login successful!";
+            } else {
+                attempts++;
+
+                document.getElementById("message").innerHTML = "Invalid credential";
+
+                let left = 3 - attempts;
+                document.getElementById("attempts").innerHTML = "Attempts left: " + left;
+
+                if (attempts === 3) {
+                    document.getElementById("Login_button").disabled = true;
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>
